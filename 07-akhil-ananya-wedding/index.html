@@ -402,10 +402,10 @@ body.hero-on .art{opacity:1;transform:none}
     <p class="lead fade">ARE GETTING MARRIED</p>
     <div class="rule fade d1">&#10086;</div>
     <h2 class="pname fade d1">Akhil</h2>
-    <p class="parents fade d2"><b>SON OF</b>Mrs. Usha Singh &amp; Mr. Lalan Singh</p>
+    <p class="parents fade d2"><b>SON OF</b>Mrs. Usha &amp; Mr. Lalan</p>
     <p class="amp fade d2">&amp;</p>
     <h2 class="pname fade d3">Ananya</h2>
-    <p class="parents fade d3"><b>DAUGHTER OF</b>Mrs. Poonam Rai &amp; Mr. Dinesh Rai</p>
+    <p class="parents fade d3"><b>DAUGHTER OF</b>Mrs. Poonam &amp; Mr. Dinesh</p>
   </div>
 </header>
 
@@ -477,7 +477,7 @@ body.hero-on .art{opacity:1;transform:none}
 <canvas id="petals"></canvas>
 <canvas id="confetti"></canvas>
 <button id="music" aria-label="Toggle music">&#9835;</button>
-<audio id="audio" src="music.mp3#t=15" preload="auto"></audio>
+<audio id="audio" src="music.mp3" preload="auto"></audio>
 
 <script>
 (function () {
@@ -500,9 +500,10 @@ body.hero-on .art{opacity:1;transform:none}
 
   // ---------- Music ----------
   const audio = $('audio'), musicBtn = $('music');
+  const MUSIC_START = 0, MUSIC_LOOP_AT = 57.5; // seconds into music.mp3
   function startMusic() {
     audio.volume = 0;
-    const fromStart = () => { if (audio.currentTime < 15) audio.currentTime = 15; };
+    const fromStart = () => { if (audio.currentTime < MUSIC_START) audio.currentTime = MUSIC_START; };
     if (audio.readyState >= 1) fromStart(); else audio.addEventListener('loadedmetadata', fromStart, { once: true });
     audio.play().then(() => {
       musicBtn.classList.add('show');
@@ -513,7 +514,9 @@ body.hero-on .art{opacity:1;transform:none}
       addEventListener('pointerdown', retry, { once: true }); addEventListener('touchstart', retry, { once: true, passive: true });
     });
   }
-  audio.addEventListener('ended', () => { audio.currentTime = 15; audio.play(); });
+  audio.addEventListener('ended', () => { audio.currentTime = MUSIC_START; audio.play(); });
+  // the flute track fades out by about 57.5 s and then has a few seconds of silence: loop back before the gap
+  audio.addEventListener('timeupdate', () => { if (audio.currentTime >= MUSIC_LOOP_AT) audio.currentTime = MUSIC_START; });
   musicBtn.addEventListener('click', () => {
     if (audio.paused) { audio.play(); musicBtn.classList.remove('off'); }
     else { audio.pause(); musicBtn.classList.add('off'); }
